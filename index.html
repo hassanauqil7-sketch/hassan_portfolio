@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f3">
+  <meta name="description" content="Portfolio of K. Hassan Auqil, an entry-level data analyst skilled in Python, SQL, data cleaning, and visualization.">
+  <title>K. Hassan Auqil | Data Analyst</title>
+  <style>
+    :root {
+      --ink: #172a35;
+      --muted: #62727a;
+      --paper: #f4f6f3;
+      --white: #ffffff;
+      --line: #dce4df;
+      --green: #b7e36b;
+      --green-dark: #315b37;
+      --navy: #183744;
+      --soft-blue: #e7f0ef;
+      --radius: 24px;
+      --shadow: 0 18px 55px rgba(23, 42, 53, .08);
+      --content: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #78a840; outline-offset: 4px; }
+    .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .topbar { padding: 20px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { color: var(--ink); font-weight: 800; text-decoration: none; letter-spacing: -.04em; font-size: 1.15rem; }
+    .brand span { color: #648a36; }
+    .nav-links { display: flex; align-items: center; gap: 27px; }
+    .nav-links a { text-decoration: none; font-size: .91rem; color: #42565f; font-weight: 650; }
+    .nav-links a:hover { color: #4b7629; }
+    .nav-links .nav-cta { background: var(--navy); color: white; padding: 10px 17px; border-radius: 999px; }
+    .menu-button { display: none; border: 1px solid var(--line); background: white; color: var(--ink); padding: 9px 13px; border-radius: 999px; font: inherit; font-weight: 700; }
+
+    .hero { padding: 54px 0 76px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(270px, .75fr); gap: 64px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 18px; color: var(--green-dark); font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .13em; }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: #83ad4b; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 760px; margin-bottom: 18px; font-size: clamp(3rem, 7.4vw, 6.3rem); line-height: .98; letter-spacing: -.075em; font-weight: 760; }
+    h1 em { color: #628b38; font-style: normal; }
+    .hero-copy { max-width: 655px; color: #53656d; font-size: 1.12rem; line-height: 1.8; margin-bottom: 27px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; border-radius: 999px; background: var(--navy); color: var(--white); text-decoration: none; font-weight: 750; transition: transform .18s ease, box-shadow .18s ease; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(24,55,68,.18); }
+    .button.secondary { background: transparent; color: var(--ink); border: 1px solid #cbd6d1; }
+    .button.secondary:hover { background: white; }
+    .hero-card { position: relative; padding: 31px; border-radius: 30px; min-height: 365px; overflow: hidden; color: white; background: var(--navy); box-shadow: var(--shadow); }
+    .hero-card::before, .hero-card::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero-card::before { width: 245px; height: 245px; right: -85px; top: -85px; background: rgba(183,227,107,.18); }
+    .hero-card::after { width: 185px; height: 185px; right: 35px; bottom: -125px; border: 1px solid rgba(255,255,255,.23); }
+    .initials { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 24px; color: var(--navy); background: var(--green); font-weight: 850; font-size: 1.45rem; letter-spacing: -.07em; }
+    .hero-card h2 { position: relative; margin: 50px 0 7px; font-size: 1.5rem; letter-spacing: -.04em; }
+    .hero-card p { position: relative; margin: 0; color: #c5d4d8; }
+    .availability { display: flex; align-items: center; gap: 10px; margin-top: 28px; color: #e0e9e8; font-size: .87rem; }
+    .availability i { width: 9px; height: 9px; display: inline-block; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 5px rgba(183,227,107,.13); }
+
+    .quick-facts { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .facts-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .fact { padding: 23px 25px 23px 0; }
+    .fact + .fact { border-left: 1px solid var(--line); padding-left: 25px; }
+    .fact strong { display: block; color: var(--ink); font-size: 1.02rem; }
+    .fact span { color: var(--muted); font-size: .9rem; }
+
+    section { padding: 94px 0; scroll-margin-top: 24px; }
+    .section-head { display: grid; grid-template-columns: .75fr 1.25fr; gap: 42px; align-items: start; margin-bottom: 38px; }
+    .section-label { margin: 7px 0 0; color: #648a36; text-transform: uppercase; letter-spacing: .14em; font-size: .77rem; font-weight: 850; }
+    h2.section-title { max-width: 650px; margin: 0; font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.08; letter-spacing: -.06em; }
+    .section-intro { max-width: 700px; margin: 15px 0 0; color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; }
+    .panel { background: var(--white); border: 1px solid #e8ece9; border-radius: var(--radius); padding: 30px; box-shadow: 0 8px 30px rgba(23,42,53,.035); }
+    .panel p:last-child { margin-bottom: 0; }
+    .about-text { color: #50636c; font-size: 1.02rem; }
+    .focus-list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+    .focus-list li { display: flex; gap: 13px; align-items: flex-start; }
+    .check { display: grid; flex: 0 0 26px; place-items: center; width: 26px; height: 26px; border-radius: 9px; background: #edf5e1; color: #547e2d; font-weight: 900; font-size: .85rem; }
+    .focus-list strong { display: block; margin-bottom: 1px; }
+    .focus-list span:last-child { color: var(--muted); font-size: .9rem; }
+
+    .skills-section { background: #eaf0eb; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { min-height: 178px; padding: 24px; border: 1px solid #dce5de; border-radius: 20px; background: rgba(255,255,255,.72); }
+    .skill-card .number { color: #709344; font-size: .78rem; letter-spacing: .12em; font-weight: 850; }
+    .skill-card h3 { margin: 16px 0 11px; font-size: 1.12rem; letter-spacing: -.025em; }
+    .skill-card p { margin: 0; color: var(--muted); font-size: .91rem; }
+
+    .experience-card { display: grid; grid-template-columns: 205px 1fr; gap: 36px; padding: 32px 0; border-top: 1px solid var(--line); }
+    .experience-card:last-child { border-bottom: 1px solid var(--line); }
+    .date { color: #6a7b80; font-size: .9rem; font-weight: 700; }
+    .experience-card h3 { margin: 0 0 4px; font-size: 1.28rem; letter-spacing: -.035em; }
+    .company { margin: 0 0 16px; color: #648a36; font-weight: 720; }
+    .experience-card ul { margin: 0; padding-left: 19px; color: var(--muted); }
+    .experience-card li + li { margin-top: 7px; }
+
+    .education-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
+    .education-card { min-height: 182px; }
+    .education-card .date { color: #648a36; font-weight: 800; font-size: .8rem; text-transform: uppercase; letter-spacing: .09em; }
+    .education-card h3 { margin: 14px 0 8px; font-size: 1.18rem; line-height: 1.3; letter-spacing: -.03em; }
+    .education-card p { color: var(--muted); margin: 0; }
+
+    .certs-section { background: var(--navy); color: white; }
+    .certs-section .section-label { color: var(--green); }
+    .certs-section .section-intro { color: #c2d1d4; }
+    .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .cert-card { min-height: 222px; display: flex; flex-direction: column; align-items: flex-start; padding: 27px; border-radius: 20px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.055); }
+    .cert-tag { display: inline-block; margin-bottom: 20px; padding: 5px 10px; border-radius: 999px; background: rgba(183,227,107,.14); color: var(--green); font-size: .73rem; font-weight: 800; letter-spacing: .04em; }
+    .cert-card h3 { max-width: 420px; margin: 0 0 8px; font-size: 1.24rem; line-height: 1.3; letter-spacing: -.03em; }
+    .cert-card p { margin: 0 0 19px; color: #c2d1d4; font-size: .91rem; }
+    .cert-link { margin-top: auto; color: #d7e9b3; font-size: .88rem; font-weight: 750; text-decoration: none; border-bottom: 1px dashed rgba(215,233,179,.6); padding-bottom: 2px; }
+
+    .work-placeholder { display: grid; grid-template-columns: 150px 1fr auto; align-items: center; gap: 24px; padding: 28px; border: 1px dashed #aebdb3; border-radius: var(--radius); background: #fff; }
+    .work-icon { display: grid; place-items: center; width: 116px; height: 116px; border-radius: 22px; color: #4c702c; background: #edf5e1; font-size: 2.3rem; }
+    .work-placeholder h3 { margin: 0 0 6px; font-size: 1.18rem; }
+    .work-placeholder p { margin: 0; max-width: 600px; color: var(--muted); }
+    .edit-note { color: #65803f; font-size: .8rem; font-weight: 800; white-space: nowrap; }
+    .leadership-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .leadership-card h3 { margin-bottom: 9px; font-size: 1.1rem; }
+    .leadership-card p { color: var(--muted); margin: 0; }
+    .language-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .language { padding: 9px 15px; border-radius: 999px; border: 1px solid var(--line); background: white; color: #40545d; font-weight: 700; }
+    .contact { padding: 0 0 90px; }
+    .contact-box { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 42px; border-radius: 28px; color: white; background: var(--navy); }
+    .contact-box .section-label { color: var(--green); }
+    .contact-box h2 { max-width: 570px; margin: 8px 0 0; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.1; letter-spacing: -.055em; }
+    .contact-box .button { flex: 0 0 auto; background: var(--green); color: var(--navy); }
+    footer { padding: 22px 0 30px; color: #738188; font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding-top: 18px; }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-card { min-height: 290px; }
+      .hero-card h2 { margin-top: 30px; }
+      .section-head { grid-template-columns: 1fr; gap: 14px; }
+      .section-label { margin: 0; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .work-placeholder { grid-template-columns: 100px 1fr; }
+      .work-icon { width: 88px; height: 88px; }
+      .edit-note { grid-column: 2; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 34px, var(--content)); }
+      .topbar { padding: 15px 0; }
+      .menu-button { display: inline-flex; }
+      .nav { position: relative; }
+      .nav-links { display: none; position: absolute; z-index: 5; top: calc(100% + 14px); right: 0; left: 0; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: var(--shadow); flex-direction: column; align-items: stretch; gap: 3px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 10px 12px; }
+      .nav-links .nav-cta { text-align: center; margin-top: 5px; }
+      .hero { padding: 39px 0 52px; }
+      h1 { font-size: clamp(3.1rem, 16vw, 5rem); }
+      .hero-copy { font-size: 1rem; }
+      .hero-card { padding: 25px; min-height: 270px; }
+      .facts-grid { grid-template-columns: 1fr; padding: 8px 0; }
+      .fact, .fact + .fact { border: 0; padding: 11px 0; }
+      section { padding: 68px 0; }
+      .about-grid, .education-grid, .cert-grid, .leadership-grid { grid-template-columns: 1fr; }
+      .panel { padding: 24px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .skill-card { min-height: 0; }
+      .experience-card { grid-template-columns: 1fr; gap: 8px; padding: 25px 0; }
+      .work-placeholder { grid-template-columns: 1fr; gap: 16px; padding: 23px; }
+      .edit-note { grid-column: auto; white-space: normal; }
+      .contact { padding-bottom: 62px; }
+      .contact-box { align-items: flex-start; flex-direction: column; padding: 30px 25px; }
+      .footer-inner { flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="K. Hassan Auqil home">Hassan<span>.</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+      <nav class="nav-links" id="navigation" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#certifications">Certifications</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Entry-level data analyst</p>
+          <h1>Making data<br>easier to <em>understand.</em></h1>
+          <p class="hero-copy">I’m K. Hassan Auqil, a B.Sc. Data Science graduate building a strong foundation in Python, SQL, data preparation, and clear visual reporting.</p>
+          <div class="actions">
+            <a class="button" href="mailto:kh.auqil.2.0@gmail.com">Let’s connect <span aria-hidden="true">&nbsp;↗</span></a>
+            <a class="button secondary" href="Hassan_Auqil_Resume.pdf" download>Download resume <span aria-hidden="true">&nbsp;↓</span></a>
+            <a class="button secondary" href="https://www.linkedin.com/in/hassan-auqil-a771b4419" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">&nbsp;↗</span></a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Professional profile">
+          <div class="initials" aria-hidden="true">HA</div>
+          <h2>K. Hassan Auqil</h2>
+          <p>Data Science graduate · Aspiring Data Analyst</p>
+          <div class="availability"><i aria-hidden="true"></i> Open to entry-level opportunities</div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="quick-facts">
+      <div class="wrap facts-grid">
+        <div class="fact"><strong>Ambur, Tamil Nadu</strong><span>Open to Chennai and Bengaluru</span></div>
+        <div class="fact"><strong>B.Sc. Data Science</strong><span>Islamiah College (Autonomous)</span></div>
+        <div class="fact"><strong>Python · SQL · Power BI</strong><span>Analysis, preparation, and visualization</span></div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-label">01 / About</p>
+          <div><h2 class="section-title">Curious about the story behind the numbers.</h2><p class="section-intro">I’m looking for an entry-level Data Analyst role where I can support data preparation, analysis, and clear reporting while continuing to grow my skills.</p></div>
+        </div>
+        <div class="about-grid">
+          <article class="panel about-text">
+            <p>I’m a Data Science graduate with foundational skills in Python, SQL, statistics, data cleaning, and data visualization. I’m familiar with Pandas, NumPy, Power BI, and Tableau, and I’ve completed training in SQL and Python.</p>
+            <p>My experience also includes working with a web development team, supporting project implementation, and helping organize a college event attended by more than 500 participants.</p>
+          </article>
+          <article class="panel">
+            <ul class="focus-list">
+              <li><span class="check" aria-hidden="true">✓</span><span><strong>Prepare reliable data</strong><span>Cleaning, organizing, and checking data for analysis.</span></span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span><strong>Find useful patterns</strong><span>Applying statistics and introductory machine learning.</span></span></li>
+              <li><span class="check" aria-hidden="true">✓</span><span><strong>Communicate clearly</strong><span>Turning findings into understandable charts and reports.</span></span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-section" id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-label">02 / Toolkit</p>
+          <div><h2 class="section-title">Skills I’m ready to put to work.</h2><p class="section-intro">A practical toolkit for exploring, preparing, and presenting data.</p></div>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card"><span class="number">01</span><h3>Programming</h3><p>Python, SQL</p></article>
+          <article class="skill-card"><span class="number">02</span><h3>Data analysis</h3><p>Pandas, NumPy, statistics, data cleaning</p></article>
+          <article class="skill-card"><span class="number">03</span><h3>Visualization</h3><p>Power BI, Tableau, Matplotlib, Seaborn</p></article>
+          <article class="skill-card"><span class="number">04</span><h3>Databases</h3><p>MySQL, MongoDB</p></article>
+          <article class="skill-card"><span class="number">05</span><h3>Machine learning</h3><p>Scikit-learn, regression, classification</p></article>
+          <article class="skill-card"><span class="number">06</span><h3>Ways of working</h3><p>Team collaboration, project support, event organization</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-label">03 / Experience</p>
+          <div><h2 class="section-title">Learning by building with a team.</h2><p class="section-intro">Early career experience in project implementation and collaborative delivery.</p></div>
+        </div>
+        <article class="experience-card">
+          <div class="date">May 2025</div>
+          <div><h3>Web Development Intern</h3><p class="company">ZeetaHz Cyberspace</p><ul><li>Assisted with web development and project implementation activities.</li><li>Collaborated with team members on project execution and delivery.</li></ul></div>
+        </article>
+      </div>
+    </section>
+
+    <section style="padding-top: 8px" id="education">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-label">04 / Education</p>
+          <div><h2 class="section-title">A foundation in data and technology.</h2></div>
+        </div>
+        <div class="education-grid">
+          <article class="panel education-card"><span class="date">2023–2026</span><h3>B.Sc. in Data Science</h3><p>Islamiah College (Autonomous), Vaniyambadi</p></article>
+          <article class="panel education-card"><span class="date">2021–2023</span><h3>Higher Secondary Certificate (HSC)</h3><p>Mazharul Uloom Higher Secondary School, Ambur · State Board</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="certs-section" id="certifications">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-label">05 / Certifications</p>
+          <div><h2 class="section-title">Training that keeps the learning going.</h2><p class="section-intro">Certificate names and details are included. Add the credential URLs when you have them.</p></div>
+        </div>
+        <div class="cert-grid">
+          <article class="cert-card">
+            <span class="cert-tag">SQL</span>
+            <h3>SQL and Relational Databases 101 (DB0101EN)</h3>
+            <p>Cognitive Class · IBM Skills Network · August 2026</p>
+            <!-- EDIT: Replace the span below with <a class="cert-link" href="YOUR_CERTIFICATE_URL" target="_blank" rel="noreferrer">View certificate ↗</a> when the link is ready. -->
+            <span class="cert-link">Certificate link to be added</span>
+          </article>
+          <article class="cert-card">
+            <span class="cert-tag">PYTHON</span>
+            <h3>Python 3.4.3 Training</h3>
+            <p>EduPyramids · SINE, IIT Bombay · Score: 83.57% · August 2025</p>
+            <!-- EDIT: Replace the span below with <a class="cert-link" href="YOUR_CERTIFICATE_URL" target="_blank" rel="noreferrer">View certificate ↗</a> when the link is ready. -->
+            <span class="cert-link">Certificate link to be added</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-label">06 / Projects</p>
+          <div><h2 class="section-title">A space for your data projects.</h2><p class="section-intro">Add project examples here when you’re ready. The layout is set up to grow with your portfolio.</p></div>
+        </div>
+        <!-- EDIT: Replace this placeholder with project cards. Duplicate the article to add more projects. -->
+        <article class="work-placeholder">
+          <div class="work-icon" aria-hidden="true">↗</div>
+          <div><h3>Project showcase ready for your work</h3><p>Add a project title, a short explanation of the question you explored, the tools you used, and a link to your notebook, dashboard, or GitHub repository.</p></div>
+          <span class="edit-note">Easy to update in this file</span>
+        </article>
+      </div>
+    </section>
+
+    <section style="padding-top: 0" id="leadership">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-label">07 / Beyond data</p>
+          <div><h2 class="section-title">Teamwork, creativity, and community.</h2></div>
+        </div>
+        <div class="leadership-grid">
+          <article class="panel leadership-card"><h3>Event Organizer · IGNITE</h3><p>Supported the organization of a college event attended by 500+ participants.</p></article>
+          <article class="panel leadership-card"><h3>Technical Team Member</h3><p>Worked as a videographer and video editor for college events and media production.</p></article>
+        </div>
+        <div style="margin-top: 30px"><p class="section-label" style="margin-bottom: 13px">Languages</p><div class="language-row"><span class="language">English</span><span class="language">Tamil</span><span class="language">Hindi</span><span class="language">Urdu</span></div></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-box">
+        <div><p class="section-label">Let’s talk</p><h2>Interested in working together? I’d be glad to connect.</h2></div>
+        <a class="button" href="mailto:kh.auqil.2.0@gmail.com">Email Hassan <span aria-hidden="true">&nbsp;↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner"><span>© K. Hassan Auqil · Data Analyst Portfolio</span><span>Ambur, Tamil Nadu · Open to Chennai and Bengaluru</span></div>
+  </footer>
+  <script>
+    const menuButton = document.querySelector('.menu-button');
+    const navigation = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navigation.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+    navigation.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        navigation.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+</html>
